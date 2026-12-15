@@ -1,0 +1,14 @@
+{
+  "name": "hiyori",
+  "productName": "Hiyori",
+  "version": "1.0.0",
+  "description": "Hiyori, a fully local AI anime companion for your desktop",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.7.0"
+  }
+}

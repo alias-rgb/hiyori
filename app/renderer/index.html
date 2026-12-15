@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiyori</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/live2dcubismcore.min.js"></script>
+<script src="vendor/pixi.min.js"></script>
+<script src="vendor/cubism4.min.js"></script>
+</head>
+<body class="booting">
+  <div id="stage">
+    <canvas id="ambient"></canvas>
+    <canvas id="canvas"></canvas>
+    <div id="fx-layer"></div>
+  </div>
+
+  <!-- Speech bubble (subtitles synced with her voice) -->
+  <div id="bubble" class="hidden" aria-live="polite">
+    <div id="bubble-name">Hiyori</div>
+    <div id="bubble-text"></div>
+  </div>
+
+  <!-- What the user said (voice transcript / typed) -->
+  <div id="user-echo" class="hidden"></div>
+
+  <!-- Status chip: thinking -->
+  <div id="status-chip" class="hidden"><span class="dot"></span><span id="status-text"></span></div>
+
+  <!-- Hover toolbar -->
+  <div id="toolbar" class="ui hidden">
+    <button id="btn-chat" title="Chat (Ctrl+Alt+C)">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg>
+    </button>
+    <button id="btn-history" title="Chat history">
+      <svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4" fill="none"/></svg>
+    </button>
+    <button id="btn-settings" title="Settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" fill="none"/></svg>
+    </button>
+    <button id="btn-hide" title="Hide (Ctrl+Alt+W)">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14" fill="none"/></svg>
+    </button>
+  </div>
+
+  <!-- Chat input -->
+  <form id="chat-form" class="ui hidden" autocomplete="off">
+    <textarea id="chat-input" rows="1" placeholder="Say something..." maxlength="2000"></textarea>
+    <button type="submit" id="chat-send" title="Send">
+      <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>
+    </button>
+  </form>
+
+  <!-- Chat history panel -->
+  <div id="history" class="ui hidden">
+    <div id="history-head"><span>Memories of today</span><button id="history-close">&times;</button></div>
+    <div id="history-list"></div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toasts"></div>
+
+  <!-- Boot overlay -->
+  <div id="boot" class="ui">
+    <div class="boot-card">
+      <div class="boot-heart"></div>
+      <div id="boot-text">Waking her up...</div>
+      <div id="boot-detail"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Nunito"; src: url("renderer/fonts/Nunito.ttf"); font-weight: 200 1000; }
+  html, body { margin: 0; height: 100%; background: transparent; font-family: "Nunito", "Segoe UI", sans-serif; -webkit-app-region: drag; user-select: none; }
+  .card { position: absolute; inset: 12px; border-radius: 22px; background: rgba(255,255,255,.95); box-shadow: 0 8px 24px rgba(60,30,90,.25); display: grid; place-items: center; text-align: center; }
+  .heart { width: 42px; height: 42px; margin: 0 auto; background: url("assets/icon.png") center/contain no-repeat; animation: beat 1.1s infinite; }
+  @keyframes beat { 0%,100% { transform: scale(.85) } 30% { transform: scale(1.05) } 60% { transform: scale(.92) } }
+  .t { font-weight: 900; color: #f0559b; font-size: 16px; margin-top: 10px; }
+  .s { font-weight: 700; color: #8a80a6; font-size: 12px; margin-top: 2px; }
+  .bar { width: 160px; height: 6px; border-radius: 6px; background: #f3e8ff; overflow: hidden; margin: 12px auto 0; }
+  .bar i { display: block; height: 100%; width: 40%; border-radius: 6px; background: linear-gradient(90deg, #ff7eb6, #b9a7ff); animation: slide 1.2s ease-in-out infinite; }
+  @keyframes slide { from { transform: translateX(-100%) } to { transform: translateX(260%) } }
+</style>
+</head>
+<body>
+  <div class="card"><div>
+    <div class="heart"></div>
+    <div class="t">Waking Hiyori up...</div>
+    <div class="s">Loading her mind and voice</div>
+    <div class="bar"><i></i></div>
+  </div></div>
+</body>
+</html>

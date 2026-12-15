@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hiyori · Settings</title>
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="brand"><img src="img/icon.png" alt=""><div><div class="name" id="brand-name">Hiyori</div><div class="sub">Your AI companion</div></div></div>
+    <nav class="nav" id="nav">
+      <button data-tab="character" class="active">Character</button>
+      <button data-tab="voice">Voice</button>
+      <button data-tab="brain">Brain</button>
+      <button data-tab="behavior">Behavior</button>
+      <button data-tab="display">Display</button>
+      <button data-tab="memory">Memories</button>
+      <button data-tab="about">About &amp; help</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <!-- CHARACTER -->
+    <section class="panel active" id="tab-character">
+      <h1>Character</h1>
+      <p>Who she is and how she sees you.</p>
+      <div class="card">
+        <div class="row">
+          <div class="field grow"><label>Your name</label><input type="text" data-path="user_name" maxlength="40"></div>
+          <div class="field grow"><label>She calls you</label><input type="text" data-path="character.nickname_for_user" maxlength="30" placeholder="(your name)"></div>
+          <div class="field grow"><label>Your pronouns</label>
+            <select data-path="user_pronouns"><option value="">Not specified</option><option value="he/him">he/him</option><option value="she/her">she/her</option><option value="they/them">they/them</option></select></div>
+        </div>
+      </div>
+      <div class="card"><h3>Personality</h3><div class="choices" id="personality-choices" style="margin-top:10px"></div>
+        <div class="field"><label>Relationship</label>
+          <select data-path="character.relationship">
+            <option value="girlfriend">Girlfriend</option>
+            <option value="best_friend">Best friend</option>
+            <option value="crush">She has a crush on you</option>
+          </select>
+        </div>
+        <div class="field"><label>Extra details about her (optional)</label>
+          <textarea data-path="character.custom_persona" placeholder="e.g. She loves cats and Studio Ghibli movies, is bad at math, and says 'mou~' when annoyed. Use {user} for your name."></textarea>
+          <div class="hint">Written in plain English. This is added to her personality.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOICE -->
+    <section class="panel" id="tab-voice">
+      <h1>Voice</h1>
+      <p>Choose her voice. Everything is generated locally on this laptop.</p>
+      <div class="card">
+        <div class="toggle"><div><div class="label">Speak out loud</div><div class="hint">Turn off for text-only replies.</div></div><input type="checkbox" data-path="voice.enabled"></div>
+      </div>
+      <div class="card"><h3>Presets</h3><div class="choices" id="voice-presets" style="margin-top:10px"></div></div>
+      <div class="card">
+        <h3>Custom voice</h3>
+        <div class="row">
+          <div class="field grow"><label>Voice A</label><select id="voice-a"></select></div>
+          <div class="field grow"><label>Voice B</label><select id="voice-b"></select></div>
+        </div>
+        <div class="field"><label>Mix (A &harr; B)</label><div class="row"><input type="range" id="voice-mix" min="0" max="100" step="5"><span class="value-tag" id="voice-mix-v"></span></div></div>
+        <div class="field"><label>Speed</label><div class="row"><input type="range" data-path="voice.speed" min="0.8" max="1.3" step="0.01" data-fmt="x"><span class="value-tag"></span></div></div>
+        <div class="toggle"><div><div class="label">Anime voice styling</div><div class="hint">Re-voices her to sound younger and livelier, like an anime heroine. Off = the plain voice.</div></div><input type="checkbox" data-path="voice.style_on"></div>
+        <div class="field"><label>Pitch</label><div class="row"><input type="range" data-path="voice.style_f0" min="180" max="380" step="5" data-fmt="hz"><span class="value-tag"></span></div>
+          <div class="hint">Typical anime little-sister voices sit around 290-330 Hz. Adult voices are near 200 Hz.</div></div>
+        <div class="field"><label>Youthful tone</label><div class="row"><input type="range" data-path="voice.style_formant" min="0.95" max="1.18" step="0.01" data-fmt="x"><span class="value-tag"></span></div>
+          <div class="hint">Higher = smaller, cuter-sounding voice. Too high gets cartoonish.</div></div>
+        <div class="field"><label>Expressiveness</label><div class="row"><input type="range" data-path="voice.style_range" min="0.8" max="1.6" step="0.05" data-fmt="x"><span class="value-tag"></span></div>
+          <div class="hint">How much her pitch rises and falls while she talks.</div></div>
+        <div class="field"><label>Volume</label><div class="row"><input type="range" data-path="voice.volume" min="0" max="1.5" step="0.05" data-fmt="%"><span class="value-tag"></span></div></div>
+        <div class="field"><label>Test sentence</label><div class="row"><input type="text" id="voice-test" class="grow" value="Hey, welcome back! I missed you. Did you eat something yet?"><button class="primary" id="voice-play">&#9654; Play</button></div></div>
+      </div>
+    </section>
+
+    <!-- BRAIN -->
+    <section class="panel" id="tab-brain">
+      <h1>Brain</h1>
+      <p>The language model runs on your GPU with llama.cpp.</p>
+      <div class="card">
+        <div class="field"><label>Language model</label><select data-path="llm.model_file" id="llm-model"></select>
+          <div class="hint">Changing the model restarts her mind (takes ~10 seconds). Put extra .gguf files in models/llm.</div></div>
+        <div class="field"><label>Creativity</label><div class="row"><input type="range" data-path="llm.temperature" min="0.4" max="1.3" step="0.05"><span class="value-tag"></span></div></div>
+        <div class="field"><label>Max reply length (tokens)</label><div class="row"><input type="range" data-path="llm.max_reply_tokens" min="60" max="500" step="10"><span class="value-tag"></span></div></div>
+        <div class="field"><label>Context size</label>
+          <select data-path="llm.context" data-type="int"><option value="4096">4096 (lighter)</option><option value="8192">8192 (recommended)</option><option value="12288">12288</option><option value="16384">16384 (more VRAM)</option></select></div>
+      </div>
+      <div class="card">
+        <h3>Where she runs</h3>
+        <div id="devices" class="muted">Checking...</div>
+      </div>
+    </section>
+
+    <!-- BEHAVIOR -->
+    <section class="panel" id="tab-behavior">
+      <h1>Behavior</h1>
+      <p>How alive and talkative she is on her own.</p>
+      <div class="card">
+        <div class="toggle"><div><div class="label">Talk to me on her own</div><div class="hint">Welcome-backs, small talk and check-ins.</div></div><input type="checkbox" data-path="behavior.proactive"></div>
+        <div class="field"><label>Start small talk after this many quiet minutes</label><div class="row"><input type="range" data-path="behavior.idle_chat_minutes" min="5" max="120" step="5" data-fmt="min"><span class="value-tag"></span></div></div>
+        <div class="field"><label>Doze off when I'm away for</label><div class="row"><input type="range" data-path="behavior.sleep_when_idle_minutes" min="2" max="60" step="1" data-fmt="min"><span class="value-tag"></span></div></div>
+        <div class="toggle"><div><div class="label">Late-night bedtime nudges</div><div class="hint">She tells you to sleep if you're up after 1 AM.</div></div><input type="checkbox" data-path="behavior.late_night_reminder"></div>
+        <div class="toggle"><div><div class="label">React out loud to headpats and pokes</div></div><input type="checkbox" data-path="behavior.reactions_speak"></div>
+        <div class="toggle"><div><div class="label">Show subtitles</div></div><input type="checkbox" data-path="behavior.subtitles"></div>
+      </div>
+    </section>
+
+    <!-- DISPLAY -->
+    <section class="panel" id="tab-display">
+      <h1>Display</h1>
+      <div class="card">
+        <h3>View</h3>
+        <div class="choices" id="framing-choices" style="margin-top:10px"></div>
+        <p class="muted" style="margin-top:10px">Resize her with <b>Ctrl + mouse wheel</b> over her, and drag her body to move her.</p>
+      </div>
+      <div class="card">
+        <div class="field"><label>Ambient particles</label>
+          <select data-path="window.particles"><option value="auto">Seasonal (automatic)</option><option value="snow">Snow</option><option value="sakura">Cherry blossoms</option><option value="leaves">Autumn leaves</option><option value="fireflies">Fireflies</option><option value="off">Off</option></select></div>
+        <div class="toggle"><div><div class="label">Always on top</div></div><input type="checkbox" data-path="window.always_on_top"></div>
+        <div class="toggle"><div><div class="label">Start with Windows</div><div class="hint">She wakes up when you log in.</div></div><input type="checkbox" id="startup"></div>
+      </div>
+    </section>
+
+    <!-- MEMORY -->
+    <section class="panel" id="tab-memory">
+      <h1>Memories</h1>
+      <p>Everything she remembers is stored locally in <code>data/memory.sqlite3</code>.</p>
+      <div class="card">
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="card">
+        <div class="row"><h3 class="grow">Things she knows</h3><button class="small" id="refresh-mem">Refresh</button></div>
+        <div class="row" style="margin:12px 0"><input type="text" id="new-fact" class="grow" placeholder="Teach her something, e.g. My birthday is on March 3."><button class="primary small" id="add-fact">Add</button></div>
+        <div class="facts" id="facts"></div>
+      </div>
+      <div class="card"><h3>Reminders</h3><div class="facts" id="reminders" style="margin-top:10px"></div></div>
+      <div class="card"><h3>Diary (conversation summaries)</h3><div id="summaries"></div></div>
+      <div class="card">
+        <h3>Danger zone</h3>
+        <div class="toggle"><div><div class="label">Clear chat history</div><div class="hint">Keeps learned facts and your relationship.</div></div><button class="danger small" id="clear-history">Clear</button></div>
+        <div class="toggle"><div><div class="label">Forget everything</div><div class="hint">Wipes history, facts, reminders and relationship. Cannot be undone.</div></div><button class="danger small" id="wipe">Forget everything</button></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="panel" id="tab-about">
+      <h1>About &amp; help</h1>
+      <div class="card">
+        <h3>Shortcuts</h3>
+        <p><b>Ctrl+Alt+W</b> show / hide her &nbsp;·&nbsp; <b>Ctrl+Alt+C</b> chat &nbsp;·&nbsp; <b>Ctrl+Alt+X</b> stop talking</p>
+        <p><b>Rub her head</b> to give headpats &nbsp;·&nbsp; <b>Click</b> her to poke &nbsp;·&nbsp; <b>Drag her body</b> to move &nbsp;·&nbsp; <b>Right-click</b> for the menu &nbsp;·&nbsp; <b>Ctrl+wheel</b> to resize</p>
+        <p>Ask things like "remind me in 20 minutes to stretch" or "set a timer for 5 minutes".</p>
+      </div>
+      <div class="card">
+        <h3>Status</h3>
+        <div id="status" class="muted">...</div>
+      </div>
+      <div class="card">
+        <h3>Credits &amp; licenses</h3>
+        <p>Live2D sample models &copy; Live2D Inc., used under the Live2D Free Material License (personal use). Cubism Core &copy; Live2D Inc.</p>
+        <p>Voice: Kokoro-82M (Apache 2.0). Language model: Ministral 3 (Apache 2.0) / Qwen 3.5 (Apache 2.0) / Google Gemma 4 (Apache 2.0) via llama.cpp (MIT).</p>
+        <p>Rendering: PixiJS (MIT), pixi-live2d-display (MIT). Font: Nunito (OFL).</p>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast-area" id="toasts"></div>
+<dialog id="wipe-dialog" class="confirm-dialog">
+  <h3>Forget everything?</h3>
+  <p>Hiyori will forget all your chats, everything she has learned about you, your reminders and your relationship.
+    She'll meet you again as if for the first time. This can't be undone.</p>
+  <div class="field"><label>Type <b>forget everything</b> to confirm</label>
+    <input type="text" id="wipe-phrase" autocomplete="off" spellcheck="false"></div>
+  <div class="dialog-buttons">
+    <button class="ghost" id="wipe-cancel">Cancel</button>
+    <button class="danger" id="wipe-confirm" disabled>Forget everything</button>
+  </div>
+</dialog>
+
+<script type="module" src="js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# environments and dependencies
+.venv/
+node_modules/
+
+# large downloaded assets (setup fetches them)
+models/
+runtime/
+assets/live2d/
+*.gguf
+*.onnx
+
+# personal data: memories, settings, chat and test logs
+data/
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+.env
+
+# local tool and editor settings
+.claude/
+.vscode/
+.idea/
+
+# Python and Windows clutter
+__pycache__/
+*.pyc
+.pytest_cache/
+Thumbs.db
+desktop.ini

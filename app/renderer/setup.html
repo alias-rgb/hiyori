@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome to Hiyori</title>
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="wizard">
+  <div class="hello">
+    <img src="img/icon.png" alt="">
+    <div>
+      <h1>Let's meet Hiyori</h1>
+      <p>A few quick choices and she'll be ready. Everything runs privately on this laptop.</p>
+    </div>
+  </div>
+  <div class="steps"><i class="on"></i><i></i><i></i></div>
+
+  <!-- 1: you -->
+  <section class="step active" data-step="0">
+    <div class="card">
+      <h2>What should she call you?</h2>
+      <div class="field"><input type="text" id="user-name" placeholder="Your name or nickname" maxlength="40" autofocus></div>
+      <div class="field"><label>Your pronouns (optional)</label>
+        <select id="user-pronouns"><option value="">Prefer not to say</option><option value="he/him">he/him</option><option value="she/her">she/her</option><option value="they/them">they/them</option></select></div>
+      <p class="muted">You can change anything later in Settings.</p>
+    </div>
+  </section>
+
+  <!-- 2: personality -->
+  <section class="step" data-step="1">
+    <div class="card">
+      <h2>Her personality</h2>
+      <div class="choices" id="personalities" style="margin-top:12px"></div>
+      <h2 style="margin-top:20px">You two are...</h2>
+      <div class="choices" id="relationships" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 3: voice -->
+  <section class="step" data-step="2">
+    <div class="card">
+      <h2>Her voice</h2>
+      <p>Press play to hear each voice. It may take a second the first time.</p>
+      <div class="choices" id="voices" style="margin-top:12px"></div>
+      <p class="muted" style="margin-top:14px">To chat, just start typing while her window is focused, or press <b>Ctrl+Alt+C</b>.</p>
+    </div>
+  </section>
+
+  <div class="nav-buttons">
+    <button class="ghost" id="back" disabled>Back</button>
+    <button class="primary" id="next">Next</button>
+  </div>
+</div>
+<div class="toast-area" id="toasts"></div>
+<script type="module" src="js/setup.js"></script>
+</body>
+</html>

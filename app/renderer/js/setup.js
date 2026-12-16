@@ -33,8 +33,7 @@ async function init() {
   const presetDesc = {
     'Sweet imouto': 'Cute and sweet little-sister voice', 'Bright imouto': 'High, clear and cheerful',
     'Genki imouto': 'Bouncy and super expressive', 'Soft imouto': 'Gentle, shy and young',
-    'Young Heart': 'Natural English voice, made younger', 'Grown-up sweet': 'Warm adult voice',
-    'Grown-up elegant': 'Refined adult voice', Natural: 'Plain, most natural adult voice',
+    'Young Heart': 'Natural English voice, made younger',
   };
   choiceGrid(document.getElementById('voices'), Object.entries(opts.voice_presets).map(([k]) => ({
     value: k, title: k, desc: presetDesc[k] || '', play: true,

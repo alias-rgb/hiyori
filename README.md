@@ -70,13 +70,13 @@ GPU and what on the CPU.
 **Her voice**: she speaks English. By default she uses "Young Heart", a young anime-girl voice: Kokoro's most natural English voice
 re-voiced to ~300 Hz with a smaller vocal tract and livelier intonation (anime little-sister voices sit around
 290–330 Hz; adult voices near 200 Hz). Settings → Voice has more young presets (Sweet, Bright, Genki, Soft imouto),
-grown-up presets, a two-voice mixer, and sliders for pitch, youthful tone and expressiveness, each with a ▶ Play button.
+a two-voice mixer, and sliders for pitch, youthful tone and expressiveness, each with a ▶ Play button.
 
 ## How it works (all local)
 
 | Part | Technology | Runs on |
 |---|---|---|
-| Brain | Gemma 4 E4B (Q4_K_M) via llama.cpp server, 2 slots x 8K context | RTX 3050 (~3.3 GB VRAM) |
+| Brain | Ministral 3 3B or Qwen3.5-4B MiniFantasy (Q4_K_M) via llama.cpp server, 2 slots x 8K context | RTX 3050 (~3.1 GB VRAM) |
 | Voice | Kokoro-82M (timestamped ONNX) with phoneme timings, re-voiced with Praat PSOLA for the anime tone | CPU (8 threads) |
 | Body | Live2D Cubism model (Hiyori) with PixiJS + pixi-live2d-display and a custom animation director | GPU (integrated) |
 | App | Electron 45 desktop shell + Python FastAPI backend over a local WebSocket | — |
@@ -98,15 +98,15 @@ scripts/      setup, downloads, shortcuts, benchmarks and tests
 ## Reinstalling / moving to another PC
 
 1. Install Python 3.11 and Node.js (LTS).
-2. Run `setup.bat`. It creates the Python environment, installs Electron, downloads the models (~6 GB) and creates shortcuts.
+2. Run `setup.bat`. It creates the Python environment, installs Electron, downloads the models (~3 GB) and creates shortcuts.
 
 Your memories live in `data/`. Copy that folder to keep her memories when moving.
 
 ## Troubleshooting
 
 - **She doesn't start / "could not wake up"**: check `data/logs/backend.log` and `data/logs/llama-server.log`.
-  Close other GPU-heavy apps (games) since the brain needs ~3.3 GB of the RTX 3050's 4 GB.
-- **Slow replies**: plug in the charger. You can also switch Settings → Brain to `Qwen3.5-4B` (smaller) or lower the context size.
+  Close other GPU-heavy apps (games) since the brain needs ~3.1 GB of the RTX 3050's 4 GB.
+- **Slow replies**: plug in the charger. You can also lower the context size in Settings → Brain.
 - **Window lost off-screen**: tray icon → Reset position.
 
 ## Credits & licenses
@@ -114,6 +114,6 @@ Your memories live in `data/`. Copy that folder to keep her memories when moving
 - Live2D sample model (Hiyori Momose) and Cubism Core © Live2D Inc. They are downloaded from Live2D's official
   sources and used under the Live2D Free Material License / Proprietary Software License, which allow personal use.
   Don't redistribute them commercially.
-- Ministral 3 (Mistral AI, Apache 2.0), Qwen3.5 (Alibaba, Apache 2.0), Gemma 4 (Google, Apache 2.0), llama.cpp (MIT), Kokoro-82M (Apache 2.0),
+- Ministral 3 (Mistral AI, Apache 2.0), Qwen3.5 (Alibaba, Apache 2.0) with the MiniFantasy fine-tune (Nubinu), llama.cpp (MIT), Kokoro-82M (Apache 2.0),
   kokoro-onnx (MIT),
   PixiJS (MIT), pixi-live2d-display (MIT), Electron (MIT), Nunito font (OFL), Praat via Parselmouth (GPL-3.0).

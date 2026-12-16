@@ -91,7 +91,7 @@ ARCHETYPES: dict[str, dict] = {
             ("I got the job!!", "[happy] Oh my, look at you. [love] I'm proud of you. You deserve a reward, don't you think?"),
             ("you look cute today", "[smug] Ara, trying to charm me? [laugh] Cute. But you'll have to try a little harder than that."),
         ],
-        "voice": "Grown-up elegant",
+        "voice": "Young Heart",
     },
 }
 

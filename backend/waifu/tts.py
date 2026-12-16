@@ -48,11 +48,6 @@ def _imouto(voice: str, speed: float, f0: float, formant: float, rng: float) -> 
             "style_f0": f0, "style_formant": formant, "style_range": rng}
 
 
-def _plain(voice: str, speed: float, pitch: float = 1.0) -> dict:
-    return {"voice": voice, "speed": speed, "pitch": pitch, "style_on": False,
-            "style_f0": 300, "style_formant": 1.0, "style_range": 1.0}
-
-
 # Built-in voice presets. The "imouto" ones are young anime-girl voices: a natural English Kokoro voice blended
 # with a higher Japanese/Chinese one, then re-voiced with PSOLA (higher pitch, slightly smaller vocal tract,
 # livelier intonation). Measured ~290-320 Hz median pitch, fully intelligible to speech recognition.
@@ -62,9 +57,6 @@ VOICE_PRESETS = {
     "Genki imouto": _imouto("jf_alpha:60,af_jessica:40", 1.1, 320, 1.08, 1.45),
     "Soft imouto": _imouto("af_heart:50,jf_nezumi:50", 1.0, 290, 1.1, 1.2),
     "Young Heart": _imouto("af_heart", 1.05, 300, 1.12, 1.3),
-    "Grown-up sweet": _plain("af_heart:70,af_bella:30", 1.05, 1.04),
-    "Grown-up elegant": _plain("bf_emma:70,af_heart:30", 1.0, 1.02),
-    "Natural": _plain("af_heart", 1.0),
 }
 
 

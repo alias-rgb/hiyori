@@ -3,8 +3,8 @@
   python scripts/download_models.py            # recommended set
   python scripts/download_models.py --all      # also the optional models
 
-Sources: llama.cpp (GitHub, MIT), Ministral 3 GGUF (Hugging Face, Apache 2.0), Qwen3.5-4B MiniFantasy GGUF
-(Hugging Face), Kokoro-82M (Apache 2.0),
+Sources: llama.cpp (GitHub, MIT), Qwen3.5-4B MiniFantasy GGUF (Hugging Face), Ministral 3 GGUF (Hugging Face,
+Apache 2.0, optional), Kokoro-82M (Apache 2.0),
 Live2D Cubism sample model Hiyori + Cubism Core (Live2D Inc., free for
 personal use under the Live2D Free Material / Proprietary Software licenses).
 """
@@ -24,11 +24,11 @@ LLAMA_BUILD = "b13171"
 
 FILES = [
     # (destination relative to ROOT, url, optional)
-    ("models/llm/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
-     "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/main/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
-     False),
     ("models/llm/Qwen3.5-4B-MiniFantasy-Q4_K_M.gguf",
      "https://huggingface.co/Nubinu/Qwen3.5-4B-MiniFantasy-GGUF/resolve/main/Q4_K_M/Qwen3.5-4B-MiniFantasy-Q4_K_M.gguf",
+     False),
+    ("models/llm/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+     "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/main/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
      True),
     ("models/tts/kokoro-v1.0-timestamped.onnx",
      "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX-timestamped/resolve/main/onnx/model.onnx", False),

@@ -35,7 +35,7 @@ Push-Location "$Root\app"
 npm install --ignore-scripts --no-fund --no-audit
 Pop-Location
 
-Step 'Downloading AI models, voice and Live2D models (~8 GB the first time)'
+Step 'Downloading AI models, voice and Live2D models (~4 GB the first time)'
 & $venvPy "$Root\scripts\download_models.py"
 
 Step 'Creating shortcuts'

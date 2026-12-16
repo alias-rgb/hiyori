@@ -51,7 +51,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
         "volume": 1.0,
     },
     "llm": {
-        "model_file": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+        "model_file": "Qwen3.5-4B-MiniFantasy-Q4_K_M.gguf",
         "context": 8192,
         "gpu_layers": 99,
         "temperature": 0.85,

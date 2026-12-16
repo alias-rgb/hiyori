@@ -76,7 +76,7 @@ a two-voice mixer, and sliders for pitch, youthful tone and expressiveness, each
 
 | Part | Technology | Runs on |
 |---|---|---|
-| Brain | Ministral 3 3B or Qwen3.5-4B MiniFantasy (Q4_K_M) via llama.cpp server, 2 slots x 8K context | RTX 3050 (~3.1 GB VRAM) |
+| Brain | Qwen3.5-4B MiniFantasy (default) or Ministral 3 3B (optional), Q4_K_M via llama.cpp server, 2 slots x 8K context | RTX 3050 (~3.3 GB VRAM) |
 | Voice | Kokoro-82M (timestamped ONNX) with phoneme timings, re-voiced with Praat PSOLA for the anime tone | CPU (8 threads) |
 | Body | Live2D Cubism model (Hiyori) with PixiJS + pixi-live2d-display and a custom animation director | GPU (integrated) |
 | App | Electron 45 desktop shell + Python FastAPI backend over a local WebSocket | — |
@@ -98,15 +98,16 @@ scripts/      setup, downloads, shortcuts, benchmarks and tests
 ## Reinstalling / moving to another PC
 
 1. Install Python 3.11 and Node.js (LTS).
-2. Run `setup.bat`. It creates the Python environment, installs Electron, downloads the models (~3 GB) and creates shortcuts.
+2. Run `setup.bat`. It creates the Python environment, installs Electron, downloads the models (~4 GB) and creates shortcuts.
+   To also get the optional Ministral 3 3B model, run `.venv\Scripts\python.exe scripts\download_models.py --all`.
 
 Your memories live in `data/`. Copy that folder to keep her memories when moving.
 
 ## Troubleshooting
 
 - **She doesn't start / "could not wake up"**: check `data/logs/backend.log` and `data/logs/llama-server.log`.
-  Close other GPU-heavy apps (games) since the brain needs ~3.1 GB of the RTX 3050's 4 GB.
-- **Slow replies**: plug in the charger. You can also lower the context size in Settings → Brain.
+  Close other GPU-heavy apps (games) since the brain needs ~3.3 GB of the RTX 3050's 4 GB.
+- **Slow replies**: plug in the charger. You can also switch Settings → Brain to Ministral 3 3B (smaller, optional download) or lower the context size.
 - **Window lost off-screen**: tray icon → Reset position.
 
 ## Credits & licenses
